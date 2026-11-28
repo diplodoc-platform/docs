@@ -16,11 +16,11 @@ In Diplodoc, one way to connect plugins is to use the built-in extension `mdit-p
 
 ```yaml
 extensions:
-  - name: mdit-plugins # включаем встроенное в CLI расширение для подключения плагинов к markdown-it
+  - name: mdit-plugins # enable the built-in CLI extension for connecting plugins to markdown-it
     plugins:
-      - "имя плагина" # если у плагина нет параметров - можно указать его имя строкой
-      - name: "имя плагина" # если у плагина есть какие-то параметры или нужно что-то еще прописать, тогда используется полная форма передачи
-        options: #...список опций плагина, которые у каждого могут отличаться...
+      - "имя плагина" # if the plugin has no parameters, you can specify its name as a string
+      - name: "имя плагина" # if the plugin has parameters or you need to specify anything else, use the full form
+        options: # ...the list of plugin options, which can differ for each plugin...
 ```
 
 If a plugin exports its code not via `export default`, but via a named export — for example, `export const somename = ...,` — specify the name of such an export in the `exportName` field. For example, for [markdown-it-emoji](https://www.npmjs.com/package/markdown-it-emoji) (which has several export variants: full, light, bare), you will need to explicitly specify the required export:
@@ -31,7 +31,7 @@ extensions:
   - name: mdit-plugins
     plugins:
       - name: markdown-it-emoji
-        exportName: full # Доступные значения: full, light, bare
+        exportName: full # Available values: full, light, bare
 ```
 
 Read more about connecting plugins in the sections:
