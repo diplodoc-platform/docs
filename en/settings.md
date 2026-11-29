@@ -873,7 +873,7 @@ There are three reserved names that cannot be used as the value of `project-name
 | `string`
 
 — ||
-|| `themes` | Selecting the design theme: light or dark. Both are available by default. You can disable one of them by specifying the one used by default, for example:
+|| `themes` | Selecting the design theme: light or dark. Both are available by default. You can disable one of them by specifying only the theme you want to use: listing a single theme makes it the default and removes the theme switcher. For example, to use only the dark theme:
 
 ```yaml
 themes: ['dark']
