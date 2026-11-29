@@ -507,3 +507,39 @@ Also keep in mind that the cache is maintained separately for each model: after 
 
 * The request path is fixed for each provider — a gateway with a non-standard API path cannot be connected.
 * The model may corrupt inline markup within a segment (links, emphasis). The CLI catches and re-requests some of those cases on its own, see [Repairing model answers](#fixes), but there is no structural Markdown validation after translation — [quality assessment](#judge) helps find the rest.
+
+## Running translation in CI {#ci}
+
+Run AI translation as a CI step so translated files stay in sync with the source language, without committing unreviewed machine output. Keep the provider key in a CI secret and commit the cache directory (or cache it between runs) so only changed segments are sent to the model.
+
+
+```yaml
+# .github/workflows/translate.yml
+name: Translate docs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Translate changed files
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en --cache-dir .translate-cache --dry-run
+```
+
+Review the run before publishing:
+
+1. Run with `--dry-run` first to see which files and segments would be translated and what it would cost.
+2. Remove `--dry-run` only when the plan looks right, then inspect the diff (`git diff`) and review every translated file as described in [Reviewing the result](#review).
+3. Fix problems by adjusting prompts, glossary entries, or context (see [Prompts](#prompts), [Glossary](#glossary), and [Context](#context)) and re-running the command; cached segments are reused.
+4. Commit the translated files and the updated cache together, so the next run only translates what actually changed.
+
+
+
+
