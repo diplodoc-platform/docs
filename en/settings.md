@@ -716,8 +716,20 @@ search:
 
 ## The `docs-viewer` {#docs-viewer}
 
+{% note info %}
+
+The `docs-viewer` section is a viewer-specific configuration:
+
+* It is used only by the Diplodoc server viewer (the hosted documentation service) and only when the documentation is published through it.
+* If you build static HTML documentation with `@diplodoc/cli` (for example, for self-hosting), these parameters do not change the static build, except for the parameters that the static build explicitly reads from this section (for example, `noIndex` in page meta and the `crawler` settings used to generate the crawler manifest).
+* Parameters such as `themes` are supported only in the server version.
+
+{% endnote %}
+
+
 #|
 |:{header-rows="1"}
+
 || Name | Description | Type and default value ||
 || `lang` | Default language for localization.
 For [the following languages](https://github.com/diplodoc-platform/client/blob/34a5139620874627cfdebe9be74902cf9d3961b1/src/constants.ts#L15), content will be displayed in RTL (right-to-left) format. | `string`
