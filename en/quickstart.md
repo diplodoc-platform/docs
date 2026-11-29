@@ -144,3 +144,54 @@ The documentation will be available at [http://localhost:5005](http://localhost:
 To change the default repository name `diplodoc-example`, [contact us](https://diplodoc.com/#contact).
 
 {% endnote %}
+
+## Usage examples {#examples}
+
+If you prefer to start from a working project instead of an empty folder, use one of the examples below.
+
+### Minimal project
+
+The smallest complete project needs only three files:
+
+```text
+my-docs/
+├── .yfm
+└── en/
+    ├── toc.yaml
+    └── index.md
+```
+
+`.yfm` — project configuration:
+
+```yaml
+lang: 'en'
+langs: ['en']
+```
+
+`en/toc.yaml` — table of contents:
+
+```yaml
+- title: Home
+  href: index.md
+```
+
+`en/index.md` — the first page:
+
+```markdown
+# My docs
+
+Welcome to my documentation.
+```
+
+Build it with the command from the Quick start section above:
+
+```bash
+npx -y @diplodoc/cli -i ./ -o ./docs-output
+```
+
+### Example repositories
+
+| Example | What it shows |
+| --- | --- |
+| [diplodoc-platform/static-template](https://github.com/diplodoc-platform/static-template) | A ready-to-fork starter project with `en` and `ru` folders, a `.yfm` configuration (`lang: 'en'`, `langs: ['en', 'ru']`, `allowHTML: true`), and a GitHub Actions workflow that publishes the result to GitHub Pages. Its published site is at https://diplodoc-platform.github.io/static-template/ |
+| [diplodoc-platform/docs](https://github.com/diplodoc-platform/docs) | This documentation itself — a real bilingual Diplodoc project. Its `.yfm` enables two languages (`langs: ['ru', 'en']`), custom styles via `resources`, and a `toc.yaml` per language. |
