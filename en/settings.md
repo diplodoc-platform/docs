@@ -193,7 +193,20 @@ Works when the [##vcs##](#vcs) parameter is enabled.
 
 Also, the modification date is automatically added to the page metadata ##last-modified## and ##article:modified_time##.
 
-| `boolean`
+With the `arcadia-vcs` extension, the history lookup has a default time limit of 30 seconds.
+Set `timeoutSeconds` to a positive integer in the project's `.yfm` to override the limit.
+
+```yaml
+mtimes:
+  enabled: true
+  timeoutSeconds: 90
+```
+
+History queries for modification dates share this limit, including queries for additional `vcs.scopes` and retries.
+If the limit expires, the build continues and omits modification dates it could not confirm.
+`mtimes: true` uses the default limit, and `mtimes: false` disables modification dates.
+
+| `boolean` or `object`
 
 `false` ||
 || `outputFormat` | The format of the final build files: `html` or `md`. | `string`
