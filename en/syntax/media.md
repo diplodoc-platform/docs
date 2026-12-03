@@ -28,29 +28,27 @@ The standard markup for inserting an image is as follows:
 
     {% endnote %}
 
-    {% note warning %}
+### How to migrate legacy image dimensions {#migrate-image-dimensions}
 
-    The legacy `=100x200` syntax still works in Transform 5 and emits the `IMAGE_SIZE_LEGACY_SYNTAX` build warning. Removal is planned for Transform 6.
+The legacy `=100x200` syntax still works in Transform 5 and emits the `IMAGE_SIZE_LEGACY_SYNTAX` build warning. Removal is planned for Transform 6.
 
-    Remove the size from the parentheses and add the image attributes after the closing parenthesis with no intervening space. The number before `x` is the width and the number after it is the height.
+Remove the size from the parentheses and add the image attributes after the closing parenthesis with no intervening space. The number before `x` is the width and the number after it is the height.
 
-    Before:
+Before:
 
-    ```markdown
-    ![Diagram](_images/diagram.png =100x200)
-    ```
+```markdown
+![Diagram](_images/diagram.png =100x200)
+```
 
-    After:
+After:
 
-    ```markdown
-    ![Diagram](_images/diagram.png){width=100 height=200}
-    ```
+```markdown
+![Diagram](_images/diagram.png){width=100 height=200}
+```
 
-    If the old syntax specifies just one dimension, carry over only that dimension. For example, replace `=100x` with `{width=100}` or `=x200` with `{height=200}`. Keep the original file path, alt text, and tooltip.
+If the old syntax specifies just one dimension, carry over only that dimension. For example, replace `=100x` with `{width=100}` or `=x200` with `{height=200}`. Keep the original file path, alt text, and tooltip.
 
-    [How the CLI handles deprecation warnings](../tools/docs/settings.md#deprecation-warnings)
-
-    {% endnote %}
+[How the CLI handles deprecation warnings](../tools/docs/settings.md#deprecation-warnings)
 
 ### Image link {#image-link}
 
