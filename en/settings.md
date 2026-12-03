@@ -222,12 +222,15 @@ Build a [single-page build](tools/docs/singlepage.md). A file `single-page.html`
 || `staticContent` | Build the article's HTML content as part of the layout. By default, it is in a JS object and is inserted into the page during rendering in the browser. | `boolean`
 
 `false` ||
-|| `strict` | Strict build mode, all YFM warnings are displayed as errors.
+|| `strict` | Strict build mode. YFM warnings fail the build. Transform deprecation warnings do not affect the strict build result.
 
 You can find the full list of YFM rules [here](./project/lint.md).
 | `boolean`
 
 `false` ||
+|| `deprecationWarnings` {#deprecation-warnings} | Show warnings about deprecated Transform features. Set to `false` to hide them. See the [CLI flag](tools/docs/settings.md#deprecation-warnings). | `boolean`
+
+`true` ||
 || `supportGithubAnchors` | Generate additional [anchors](syntax/base.md#headers) compatible with GitHub. | `boolean`
 
 `false` ||

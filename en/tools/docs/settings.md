@@ -24,7 +24,14 @@ Launch flag | Description
 |
 Run in strict mode.
 
-YFM warnings are treated as errors. Disabled by default.
+YFM warnings fail the build. [Transform deprecation warnings](#deprecation-warnings) do not affect the strict build result. Strict mode is disabled by default.
+||
+||
+`--no-deprecation-warnings` {#deprecation-warnings}
+|
+Hide warnings about deprecated Transform features. The CLI shows them by default when the build uses deprecated syntax or options. These messages may appear as `WARN` in the logs, but they do not fail a `--strict` build. The flag leaves your markup, ordinary warnings, and lint checks unchanged.
+
+To hide these messages for all project builds, set [`deprecationWarnings: false`](../../settings.md#deprecation-warnings) in `.yfm`. This can be useful when you are updating many files gradually.
 ||
 ||
 `--quiet, -q`

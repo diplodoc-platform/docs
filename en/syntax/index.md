@@ -22,4 +22,10 @@ The following are used for formatting:
 * [tooltips](./term.md);
 * [variables](./vars.md).
 
-In addition to the elements included in the package, you can connect [additional features](./additional.md) via markdown-it plugins. 
+In addition to the elements included in the package, you can connect [additional features](./additional.md) via markdown-it plugins.
+
+## Deprecated syntax in Transform 5 {#transform-5-deprecations}
+
+Legacy [image dimensions](media.md#images) and [cell alignment](tables/multiline.md#cell-align-legacy) still work in Transform 5. When a build uses legacy syntax, the CLI shows a warning with the file path. [How to read and hide these warnings](../tools/docs/settings.md#deprecation-warnings).
+
+Switching existing Cut, Notes, and Tabs markup to colon directives (`:::cut`, `:::note`, `:::tabs`) is optional. Before changing existing content, verify that your editor and other tools that process the source support the new syntax. [Examples in the migration guide](https://github.com/diplodoc-platform/transform/blob/v5.0.0/docs/migrations/transform-5.md#block-directives).

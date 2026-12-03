@@ -309,13 +309,13 @@ i.e. "\^" and "\>".
 
 ## Text alignment in cells {#cell-align}
 
-To control the alignment of cell content, use the cell attribute `align`:
+Use `halign` (`start`, `center`, `end`) for horizontal alignment and `valign` (`top`, `center`, `bottom`) for vertical alignment. You can set each attribute independently.
 
 ```markdown
 #|
 |:{header-rows="1"}
 || Header1                              | Header2 | Header3 ||
-||::{align="center"} Text spanning two columns and two rows | >          | Text      ||
+||::{halign="center" valign="center"} Text spanning two columns and two rows | >          | Text      ||
 || ^                                       | >          | More text  ||
 |#
 ```
@@ -325,46 +325,26 @@ To control the alignment of cell content, use the cell attribute `align`:
 #|
 |:{header-rows="1"}
 || Header1                              | Header2 | Header3 ||
-||::{align="center"} Text spanning two columns and two rows | >          | Text      ||
+||::{halign="center" valign="center"} Text spanning two columns and two rows | >          | Text      ||
 || ^                                       | >          | More text  ||
 |#
 
-The following values are available:
-
-- `top-left`
-- `top-center`
-- `top-right`
-- `center`
-- `bottom-left`
-- `bottom-center`
-- `bottom-right`
-
 ### Deprecated syntax {#cell-align-legacy}
 
-{% note warning %}
+In Transform 5, a `{.cell-align-*}` class inside a cell still works and emits the `TABLE_CELL_ALIGN_CLASS` warning. Removal is planned for Transform 6. The `align` cell attribute is also deprecated and emits a warning.
 
-Previously, the class syntax `{.cell-align-*}` was used for alignment inside the cell content. It still works for backward compatibility, but is considered deprecated — use the attribute `::{align="..."}` instead.
+| Old syntax | Place after the cell delimiter |
+| --- | --- |
+| `{.cell-align-top-left}` or `align="top-left"` | `::{halign="start" valign="top"}` |
+| `{.cell-align-top-center}` or `align="top-center"` | `::{halign="center" valign="top"}` |
+| `{.cell-align-top-right}` or `align="top-right"` | `::{halign="end" valign="top"}` |
+| `{.cell-align-center}` or `align="center"` | `::{halign="center" valign="center"}` |
+| `{.cell-align-bottom-left}` or `align="bottom-left"` | `::{halign="start" valign="bottom"}` |
+| `{.cell-align-bottom-right}` or `align="bottom-right"` | `::{halign="end" valign="bottom"}` |
 
-{% endnote %}
+If the old braces contain other attributes, keep them and remove only the alignment class.
 
-```markdown
-#|
-|:{header-rows="1"}
-|| Header1                                           | Header2 | Header3 ||
-|| Text spanning two columns and two rows {.cell-align-center} | >          | Text      ||
-|| ^                                                    | >          | More text  ||
-|#
-```
-
-Deprecated values:
-
-- `cell-align-top-left`
-- `cell-align-top-center`
-- `cell-align-top-right`
-- `cell-align-center`
-- `cell-align-bottom-left`
-- `cell-align-bottom-center`
-- `cell-align-bottom-right`
+[How the CLI handles deprecation warnings](../../tools/docs/settings.md#deprecation-warnings)
 
 ## Opening in a modal window{#wide-content}
 

@@ -309,13 +309,13 @@
 
 ## Выравнивание текста в ячейках {#cell-align}
 
-Для управления выравниванием содержимого ячейки используйте атрибут ячейки `align`:
+Укажите горизонтальное выравнивание через `halign` (`start`, `center`, `end`) и вертикальное через `valign` (`top`, `center`, `bottom`). Эти атрибуты можно задавать независимо.
 
 ```markdown
 #|
 |:{header-rows="1"}
 || Заголовок1                              | Заголовок2 | Заголовок3 ||
-||::{align="center"} Текст на две колонки и два ряда | >          | Текст      ||
+||::{halign="center" valign="center"} Текст на две колонки и два ряда | >          | Текст      ||
 || ^                                       | >          | Еще текст  ||
 |#
 ```
@@ -325,46 +325,26 @@
 #|
 |:{header-rows="1"}
 || Заголовок1                              | Заголовок2 | Заголовок3 ||
-||::{align="center"} Текст на две колонки и два ряда | >          | Текст      ||
+||::{halign="center" valign="center"} Текст на две колонки и два ряда | >          | Текст      ||
 || ^                                       | >          | Еще текст  ||
 |#
 
-Доступны следующие значения:
-
-- `top-left`
-- `top-center`
-- `top-right`
-- `center`
-- `bottom-left`
-- `bottom-center`
-- `bottom-right`
-
 ### Устаревший синтаксис {#cell-align-legacy}
 
-{% note warning %}
+В Transform 5 класс `{.cell-align-*}` внутри ячейки продолжает работать и вызывает предупреждение `TABLE_CELL_ALIGN_CLASS`. Удаление этого синтаксиса запланировано в Transform 6. Атрибут ячейки `align` тоже устарел и вызывает предупреждение.
 
-Ранее для выравнивания использовался синтаксис класса `{.cell-align-*}` внутри содержимого ячейки. Он продолжает работать для обратной совместимости, но считается устаревшим — используйте атрибут `::{align="..."}`.
+| Если в ячейке было | Поставьте после разделителя ячейки |
+| --- | --- |
+| `{.cell-align-top-left}` или `align="top-left"` | `::{halign="start" valign="top"}` |
+| `{.cell-align-top-center}` или `align="top-center"` | `::{halign="center" valign="top"}` |
+| `{.cell-align-top-right}` или `align="top-right"` | `::{halign="end" valign="top"}` |
+| `{.cell-align-center}` или `align="center"` | `::{halign="center" valign="center"}` |
+| `{.cell-align-bottom-left}` или `align="bottom-left"` | `::{halign="start" valign="bottom"}` |
+| `{.cell-align-bottom-right}` или `align="bottom-right"` | `::{halign="end" valign="bottom"}` |
 
-{% endnote %}
+Если в старых фигурных скобках есть другие атрибуты, сохраните их и уберите только класс выравнивания.
 
-```markdown
-#|
-|:{header-rows="1"}
-|| Заголовок1                                           | Заголовок2 | Заголовок3 ||
-|| Текст на две колонки и два ряда {.cell-align-center} | >          | Текст      ||
-|| ^                                                    | >          | Еще текст  ||
-|#
-```
-
-Устаревшие значения:
-
-- `cell-align-top-left`
-- `cell-align-top-center`
-- `cell-align-top-right`
-- `cell-align-center`
-- `cell-align-bottom-left`
-- `cell-align-bottom-center`
-- `cell-align-bottom-right`
+[Как CLI обрабатывает предупреждения об устаревании](../../tools/docs/settings.md#deprecation-warnings)
 
 ## Открытие в модальном окне{#wide-content}
 

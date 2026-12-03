@@ -234,12 +234,15 @@ llms:
 || `staticContent` | Собирать html-контент статьи как часть вёрстки. По умолчанию, он находится в js-объекте и вставляется в страницу на этапе отрисовки в браузере. | `boolean`
 
 `false` ||
-|| `strict` | Строгий режим сборки, все предупреждения YFM отображаются как ошибки.
+|| `strict` | Строгий режим сборки. Предупреждения YFM приводят к ошибке сборки. Предупреждения об устаревании Transform на результат строгой сборки не влияют.
 
 С полным списком правил YFM можно ознакомиться [здесь](./project/lint.md).
 | `boolean`
 
 `false` ||
+|| `deprecationWarnings` {#deprecation-warnings} | Выводить предупреждения об устаревших возможностях Transform. Задайте `false`, чтобы скрыть их. См. [параметр CLI](tools/docs/settings.md#deprecation-warnings). | `boolean`
+
+`true` ||
 || `supportGithubAnchors` | Генерировать дополнительные [якоря](syntax/base.md#headers), совместимые с GitHub. | `boolean`
 
 `false` ||
