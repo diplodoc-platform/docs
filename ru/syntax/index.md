@@ -26,6 +26,6 @@ Diplodoc использует синтаксис **Yandex Flavored Markdown (YFM
 
 ## Устаревший синтаксис в Transform 5 {#transform-5-deprecations}
 
-В Transform 5 продолжают работать прежняя запись [размеров изображений](media.md#images) и прежнее [выравнивание в ячейках таблиц](tables/multiline.md#cell-align-legacy). Если сборка использует этот синтаксис, CLI выводит предупреждение с путём к файлу. [Как найти и отключить эти предупреждения](../tools/docs/settings.md#deprecation-warnings).
+В Transform 5 продолжают работать прежняя запись [размеров изображений](media.md#migrate-image-dimensions) и прежнее [выравнивание в ячейках таблиц](tables/multiline.md#cell-align-legacy). Если сборка использует этот синтаксис, CLI выводит предупреждение с путём к файлу. [Как найти и отключить эти предупреждения](../tools/docs/settings.md#deprecation-warnings).
 
 Переход с прежней разметки Cut, Notes и Tabs на блоки с двоеточиями (`:::cut`, `:::note`, `:::tabs`) необязателен. Перед заменой проверьте поддержку новой формы в редакторе и других инструментах, которые обрабатывают исходники. [Примеры в гайде по миграции](https://github.com/diplodoc-platform/transform/blob/v5.0.0/docs/migrations/transform-5-ru.md#необязательный-переход-на-директивы).
