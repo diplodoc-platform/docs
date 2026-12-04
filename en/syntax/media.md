@@ -50,6 +50,8 @@ If the old syntax specifies just one dimension, carry over only that dimension. 
 
 [How the CLI handles deprecation warnings](../tools/docs/settings.md#deprecation-warnings)
 
+[How to update markup with an agent](./index.md#transform-5-migration-skill)
+
 ### Image link {#image-link}
 
 You can make an image clickable using the [link formatting rules](./links.md). To do this, add the standard image markup to the part intended for specifying the link text.

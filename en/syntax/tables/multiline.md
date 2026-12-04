@@ -346,6 +346,8 @@ If the old braces contain other attributes, keep them and remove only the alignm
 
 [How the CLI handles deprecation warnings](../../tools/docs/settings.md#deprecation-warnings)
 
+[How to update markup with an agent](../index.md#transform-5-migration-skill)
+
 ## Opening in a modal window{#wide-content}
 
 Wide tables are convenient to open in a modal window. In multiline tables, this is implemented using the attribute `{wide-content}`. The attribute is added immediately after the characters closing the table `|#`.
