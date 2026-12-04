@@ -56,3 +56,9 @@ Retrieves information about the [modification date](../settings.md#vcs-mtimes) a
 Adds [additional plugins](../plugins/index.md) to the markdown-it parser to expand documentation markup capabilities.
 ||
 |#
+
+## Additional extensions {#additional}
+
+### Calculations with calc {#calc}
+
+The [`@diplodoc/calc-extension`](https://github.com/diplodoc-platform/calc-extension) extension evaluates arithmetic expressions during the documentation build.
