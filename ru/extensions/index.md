@@ -56,3 +56,9 @@ npm install @diplodoc/algolia-extension
 Добавляет в парсер markdown-it [дополнительные плагины](../plugins/index.md) для расширения возможностей разметки документации.
 ||
 |#
+
+## Дополнительные расширения {#additional}
+
+### Вычисления с calc {#calc}
+
+Расширение [`@diplodoc/calc-extension`](https://github.com/diplodoc-platform/calc-extension) вычисляет арифметические выражения при сборке документации.
