@@ -18,6 +18,7 @@ To mark header rows, use the table attribute `header-rows`. For more details, se
 
 ```markdown
 #|
+|:{header-rows="1"}
 || Header1 | Header2 ||
 || Text | Text ||
 |#
@@ -26,6 +27,7 @@ To mark header rows, use the table attribute `header-rows`. For more details, se
 **Result:**
 
 #|
+|:{header-rows="1"}
 || Header1 | Header2 ||
 || Text | Text ||
 |#
