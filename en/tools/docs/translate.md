@@ -41,7 +41,8 @@ A schema defines which fields of a structured file contain translatable text. Bu
 * `toc.yaml` tables of contents;
 * [leading pages](../../project/leading-page.md) `index.yaml`;
 * [variable presets](../../project/presets.md) `presets.yaml`;
-* [Page constructor](../../project/page-constructor.md) pages.
+* [Page constructor](../../project/page-constructor.md) pages;
+* OpenAPI specifications, including operation summaries and response descriptions in OpenAPI 3.0. See [Update an article and an OpenAPI translation](translate-ai.md#update-translations).
 
 `::: page-constructor` blocks inside `.md` files are parsed schema-aware as well: only the text fields of the blocks are sent for translation, while the YAML structure of the block stays in the document skeleton and returns to the file unchanged.
 

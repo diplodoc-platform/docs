@@ -45,6 +45,28 @@ Here, a provider describes an API protocol, not a specific vendor: any compatibl
 
 An error in one file or exceeding limits does not stop the run: failed files are marked with `ERR`, while the rest continue. Re-running the command will finish the leftovers — already translated segments will be taken from the cache.
 
+## Update an article and an OpenAPI translation {#update-translations}
+
+Suppose your project has an article at `ru/orders.md`, a single-file OpenAPI 3.0 specification at `ru/api.yaml`, and reviewed translations in `en/`. The next change adds a paragraph to the article and clarifies an API response description.
+
+1. Before editing the source files, save the reviewed Russian and English pairs to [translation memory](#seed). Run the command from the project root containing both language directories.
+
+   ```bash
+   {{PROGRAM}} translate seed -i . --source ru --target en --cache-dir ../orders-memory
+   ```
+
+2. Edit the sources or switch to the branch containing the changes. Pass both paths and the same cache directory.
+
+   ```bash
+   {{PROGRAM}} translate -i . -o ../orders-preview --provider openai --source ru --target en \
+     --files ru/orders.md --files ru/api.yaml --cache-dir ../orders-memory \
+     --report ../orders-report.json
+   ```
+
+3. Compare `../orders-preview/en/orders.md` and `../orders-preview/en/api.yaml` with the files in `en/`. Review the new paragraph and response description, and check that identifiers such as `operationId` are intact. Check `totals.files.partial`, `totals.files.failed`, and `totals.units.untranslated` in the [report](translate.md#report).
+
+`--files` selects **whole files**. The CLI reuses matching segments from memory. If an existing paragraph has no suitable match, the model may translate that paragraph too. To select files from changes in your working copy, use [`--include-vcs-diff`](translate.md#options) in place of the explicit file list.
+
 ## Review the result {#verify}
 
 1. Read the [run report](translate.md#report): check file errors, partial results, and `units.untranslated`. No model requests means memory reuse, not a quality check.

@@ -43,7 +43,8 @@ tags:
 * оглавлений `toc.yaml`;
 * [разводящих страниц](../../project/leading-page.md) `index.yaml`;
 * [пресетов переменных](../../project/presets.md) `presets.yaml`;
-* страниц [Page constructor](../../project/page-constructor.md).
+* страниц [Page constructor](../../project/page-constructor.md);
+* спецификаций OpenAPI, например описаний методов и ответов в OpenAPI 3.0. [Пример перевода статьи и спецификации](translate-ai.md#update-translations).
 
 Блоки `::: page-constructor` внутри `.md` тоже разбираются по схеме: на перевод уходят только текстовые поля блоков, YAML-структура блока остается в скелете документа и возвращается в файл без изменений.
 
