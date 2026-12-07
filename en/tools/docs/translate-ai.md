@@ -11,39 +11,26 @@ Here, a provider describes an API protocol, not a specific vendor: any compatibl
 
 ## Quick start {#quickstart}
 
-1. Get an API key and pass it via an environment variable or the `--auth` option (a value or a path to a file with the token):
+1. [Install the CLI](index.md#install). Run the commands from the project root containing `docs/`.
+
+2. Get an OpenAI API key and set the `OPENAI_API_KEY` environment variable:
 
    ```bash
-   export OPENAI_API_KEY="sk-..."
+   export OPENAI_API_KEY="<api-key>"
    ```
 
-2. Estimate the translation volume without API requests:
+3. Translate `docs/ru/index.md` into English. Set `--files` to the path relative to `docs/`:
 
    ```bash
-   {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en --dry-run
-   ```
-
-   The `PROCESSED` line will show a forecast of the number of requests and tokens. Files in the output are assembled with the original, untranslated text in this case — do not take them as the translation result.
-
-3. Try translating a single file or section:
-
-   ```bash
-   {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en \
+   {{PROGRAM}} translate -i ./docs -o ./translated --provider openai --source ru --target en \
      --files ru/index.md --cache-dir .translate-cache
    ```
 
-   Check the quality of the result and, if necessary, configure the [glossary](#glossary) or [prompts](#prompts).
+   The translated file appears at `translated/en/index.md`. [Review the text, links, and markup](#verify), then copy the file to `docs/en/index.md`.
 
-4. Run a full pass with caching and asset copying:
+To estimate the translation volume without sending API requests, add `--dry-run`. The CLI prints the estimate in the `PROCESSED` line and writes the source text to the output directory.
 
-   ```bash
-   {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en \
-     --cache-dir .translate-cache --copy-assets
-   ```
-
-5. [Review the result](#verify) and build the translated version with the usual `{{PROGRAM}} build`. A repeated run may show `requests: 0` when all segments come from the [cache](#cache), but this does not confirm translation completeness or quality.
-
-An error in one file or exceeding limits does not stop the run: failed files are marked with `ERR`, while the rest continue. Re-running the command will finish the leftovers — already translated segments will be taken from the cache.
+To translate the entire project, remove `--files ru/index.md` and add `--copy-assets`. To write a [translation report](translate.md#report), add `--report ./translate-report.json`. After reviewing the output, copy the translations to `docs/en/` and [build the documentation](build.md).
 
 ## Review the result {#verify}
 
@@ -305,11 +292,13 @@ The scope is still controlled by `--files`, `--include`, and `--exclude`: disabl
 
 ### Seeding the cache from existing translations {#seed}
 
-If the project already has translations - manual ones or from another system - the `seed` subcommand populates the cache directly from them. The next translation run takes the existing pairs from the cache and sends only new and changed segments to the model:
+To update an existing page translation, seed the cache before editing the source. For example, for `docs/ru/index.md` and `docs/en/index.md`, run the following command from the project root:
 
 ```bash
-{{PROGRAM}} translate seed -i . --source ru --target en --cache-dir .translate-cache
+{{PROGRAM}} translate seed -i ./docs --source ru --target en --cache-dir .translate-cache
 ```
+
+Edit `docs/ru/index.md` and run the [quick start](#quickstart) translation command with the same cache directory. Compare `translated/en/index.md` with `docs/en/index.md`. Segments that the CLI could not match to an existing translation may change.
 
 The translations must live in the same root as the sources, in the target language directory (`ru/page.md` -> `en/page.md`). For each source file, its translation is split into segments the same way as during translation, and the segments are then paired.
 
