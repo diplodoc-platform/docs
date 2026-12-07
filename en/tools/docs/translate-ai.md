@@ -3,59 +3,34 @@ keywords: ['translate', 'ai', 'llm', 'yandexgpt', 'openai', 'openrouter', 'anthr
 ---
 # AI translation
 
-If you have written a guide in Russian, `{{PROGRAM}} translate` can prepare an English version for review. The command reads the source file, sends its text to the model you choose, and assembles a page from the translated fragments and source markup. You can review the output locally and include it in your pull request. If your project already has a reviewed translation, start with [updating it using translation memory](#update-translations).
+The command `{{PROGRAM}} translate` can translate documentation using large language models (LLMs). Supported providers are `yandexgpt`, `openai`, `openrouter`, and `anthropic`.
+
+The pipeline is the same as for [other translation methods](translate.md#pipeline): the CLI extracts translatable segments and assembles documents using the saved skeleton. Inline markup within segments can change in the model response, so [review the result](#verify).
+
+Here, a provider describes an API protocol, not a specific vendor: any compatible installation (self-hosted model, internal gateway) can be connected with the same provider by [replacing the API address](#custom-api).
 
 ## Quick start {#quickstart}
 
-1. [Install the CLI](index.md#install) and open a terminal in your project root. This example uses `ru/index.md`. If your article has a different name, use its path in both commands below.
+1. [Install the CLI](index.md#install). Run the commands from the project root containing `ru/index.md`.
 
-2. Set the API key for your [provider](#providers). The OpenAI example reads the `OPENAI_API_KEY` environment variable. Set your key in the terminal.
-
-   ```bash
-   export OPENAI_API_KEY="<your-api-key>"
-   ```
-
-   Estimate the work for one page:
+2. Get an OpenAI API key and set the `OPENAI_API_KEY` environment variable:
 
    ```bash
-   {{PROGRAM}} translate -i . -o ../translation-preview --provider openai --source ru --target en \
-     --files ru/index.md --dry-run
+   export OPENAI_API_KEY="<api-key>"
    ```
 
-   The `PROCESSED` line estimates requests and tokens. You can skip this estimate.
-
-3. Translate the same page:
+3. Translate `ru/index.md` into English:
 
    ```bash
    {{PROGRAM}} translate -i . -o ../translation-preview --provider openai --source ru --target en \
-     --files ru/index.md --cache-dir ../translation-cache --report ../translation-report.json
+     --files ru/index.md --cache-dir ../translation-cache
    ```
 
-4. Open `../translation-preview/en/index.md` and compare it with `ru/index.md`. Review the wording, links, and markup. Check `../translation-report.json` for errors and untranslated fragments. Once reviewed, copy the page to `en/index.md` in your project. [Translation report fields](translate.md#report).
+   The translated file appears at `../translation-preview/en/index.md`. [Review the text, links, and markup](#verify), then copy the file to the project’s `en` directory.
 
-When you are ready to translate the project, remove `--files ru/index.md` and add `--copy-assets` to copy images and other assets. Keep the same cache directory for subsequent runs. [Review the translated project](#verify).
+To estimate the translation volume without sending API requests, add `--dry-run`. The CLI prints the estimate in the `PROCESSED` line and writes the source text to the output directory.
 
-## Update an article and an OpenAPI translation {#update-translations}
-
-Suppose your project has an article at `ru/orders.md`, a single-file OpenAPI 3.0 specification at `ru/api.yaml`, and reviewed translations in `en/`. The next change adds a paragraph to the article and clarifies an API response description.
-
-1. Before editing the source files, save the reviewed Russian and English pairs to [translation memory](#seed). Run the command from the project root containing both language directories.
-
-   ```bash
-   {{PROGRAM}} translate seed -i . --source ru --target en --cache-dir ../orders-memory
-   ```
-
-2. Edit the sources or switch to the branch containing the changes. Pass both paths and the same cache directory.
-
-   ```bash
-   {{PROGRAM}} translate -i . -o ../orders-preview --provider openai --source ru --target en \
-     --files ru/orders.md --files ru/api.yaml --cache-dir ../orders-memory \
-     --report ../orders-report.json
-   ```
-
-3. Compare `../orders-preview/en/orders.md` and `../orders-preview/en/api.yaml` with the files in `en/`. Review the new paragraph and response description, and check that identifiers such as `operationId` are intact. Check `totals.files.partial`, `totals.files.failed`, and `totals.units.untranslated` in the [report](translate.md#report).
-
-`--files` selects **whole files**. The CLI reuses matching segments from memory. If an existing paragraph has no suitable match, the model may translate that paragraph too. To select files from changes in your working copy, use [`--include-vcs-diff`](translate.md#options) in place of the explicit file list.
+To translate the entire project, remove `--files ru/index.md` and add `--copy-assets`. To write a [translation report](translate.md#report), add `--report ../translation-report.json`. After reviewing the output, copy the translations to your project and [build the documentation](build.md).
 
 ## Review the result {#verify}
 
@@ -67,8 +42,6 @@ Suppose your project has an article at `ru/orders.md`, a single-file OpenAPI 3.0
 Before using a new option, check the running CLI version with `{{PROGRAM}} --version` and confirm the option is listed in `{{PROGRAM}} translate --help`. GitHub master, the published package, and the version pinned in CI can differ.
 
 ## Providers {#providers}
-
-Supported provider protocols are `yandexgpt`, `openai`, `openrouter`, and `anthropic`. To connect a compatible model or gateway, [set a custom API address](#custom-api).
 
 #|
 |:{header-rows="1"}
@@ -319,11 +292,13 @@ The scope is still controlled by `--files`, `--include`, and `--exclude`: disabl
 
 ### Seeding the cache from existing translations {#seed}
 
-If the project already has translations - manual ones or from another system - the `seed` subcommand populates the cache directly from them. The next translation run takes the existing pairs from the cache and sends only new and changed segments to the model:
+To update an existing page translation, seed the cache before editing the source. For example, for `ru/index.md` and `en/index.md`, run the following command from the project root:
 
 ```bash
-{{PROGRAM}} translate seed -i . --source ru --target en --cache-dir .translate-cache
+{{PROGRAM}} translate seed -i . --source ru --target en --cache-dir ../translation-cache
 ```
+
+Edit `ru/index.md` and run the [quick start](#quickstart) translation command with the same cache directory. Compare the output with `en/index.md`. Segments that the CLI could not match to an existing translation may change.
 
 The translations must live in the same root as the sources, in the target language directory (`ru/page.md` -> `en/page.md`). For each source file, its translation is split into segments the same way as during translation, and the segments are then paired.
 
