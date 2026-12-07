@@ -53,7 +53,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
+      - name: Check that the merge revision is still current
+        id: check-revision
+        if: github.event_name == 'pull_request_target'
+        shell: bash
+        run: |
+          master_ref=$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/heads/master)
+          master_revision=${master_ref%%$'\t'*}
+          if [[ "$RELEASE_REVISION" == "$master_revision" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping superseded automatic release for $RELEASE_REVISION"
+          fi
       - name: Release
+        if: github.event_name == 'workflow_dispatch' || steps.check-revision.outputs.current == 'true'
         uses: diplodoc-platform/docs-release-action@v2
         with:
           revision: "${{ env.RELEASE_REVISION }}"
