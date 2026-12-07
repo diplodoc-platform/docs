@@ -3,47 +3,37 @@ keywords: ['translate', 'ai', 'llm', 'yandexgpt', 'openai', 'openrouter', 'anthr
 ---
 # AI translation
 
-The command `{{PROGRAM}} translate` can translate documentation using large language models (LLMs). Supported providers are `yandexgpt`, `openai`, `openrouter`, and `anthropic`.
-
-The pipeline is the same as for [other translation methods](translate.md#pipeline): the CLI extracts translatable segments and assembles documents using the saved skeleton. Inline markup within segments can change in the model response, so [review the result](#verify).
-
-Here, a provider describes an API protocol, not a specific vendor: any compatible installation (self-hosted model, internal gateway) can be connected with the same provider by [replacing the API address](#custom-api).
+If you have written a guide in Russian, `{{PROGRAM}} translate` can prepare an English version for review. The command reads the source file, sends its text to the model you choose, and assembles a page from the translated fragments and source markup. You can review the output locally and include it in your pull request. If your project already has a reviewed translation, start with [updating it using translation memory](#update-translations).
 
 ## Quick start {#quickstart}
 
-1. Get an API key and pass it via an environment variable or the `--auth` option (a value or a path to a file with the token):
+1. [Install the CLI](index.md#install) and open a terminal in your project root. This example uses `ru/index.md`. If your article has a different name, use its path in both commands below.
+
+2. Set the API key for your [provider](#providers). The OpenAI example reads the `OPENAI_API_KEY` environment variable. Set your key in the terminal.
 
    ```bash
-   export OPENAI_API_KEY="sk-..."
+   export OPENAI_API_KEY="<your-api-key>"
    ```
 
-2. Estimate the translation volume without API requests:
+   Estimate the work for one page:
 
    ```bash
-   {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en --dry-run
+   {{PROGRAM}} translate -i . -o ../translation-preview --provider openai --source ru --target en \
+     --files ru/index.md --dry-run
    ```
 
-   The `PROCESSED` line will show a forecast of the number of requests and tokens. Files in the output are assembled with the original, untranslated text in this case — do not take them as the translation result.
+   The `PROCESSED` line estimates requests and tokens. You can skip this estimate.
 
-3. Try translating a single file or section:
+3. Translate the same page:
 
    ```bash
-   {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en \
-     --files ru/index.md --cache-dir .translate-cache
+   {{PROGRAM}} translate -i . -o ../translation-preview --provider openai --source ru --target en \
+     --files ru/index.md --cache-dir ../translation-cache --report ../translation-report.json
    ```
 
-   Check the quality of the result and, if necessary, configure the [glossary](#glossary) or [prompts](#prompts).
+4. Open `../translation-preview/en/index.md` and compare it with `ru/index.md`. Review the wording, links, and markup. Check `../translation-report.json` for errors and untranslated fragments. Once reviewed, copy the page to `en/index.md` in your project. [Translation report fields](translate.md#report).
 
-4. Run a full pass with caching and asset copying:
-
-   ```bash
-   {{PROGRAM}} translate -i . -o ./translated --provider openai --source ru --target en \
-     --cache-dir .translate-cache --copy-assets
-   ```
-
-5. [Review the result](#verify) and build the translated version with the usual `{{PROGRAM}} build`. A repeated run may show `requests: 0` when all segments come from the [cache](#cache), but this does not confirm translation completeness or quality.
-
-An error in one file or exceeding limits does not stop the run: failed files are marked with `ERR`, while the rest continue. Re-running the command will finish the leftovers — already translated segments will be taken from the cache.
+When you are ready to translate the project, remove `--files ru/index.md` and add `--copy-assets` to copy images and other assets. Keep the same cache directory for subsequent runs. [Review the translated project](#verify).
 
 ## Update an article and an OpenAPI translation {#update-translations}
 
@@ -77,6 +67,8 @@ Suppose your project has an article at `ru/orders.md`, a single-file OpenAPI 3.0
 Before using a new option, check the running CLI version with `{{PROGRAM}} --version` and confirm the option is listed in `{{PROGRAM}} translate --help`. GitHub master, the published package, and the version pinned in CI can differ.
 
 ## Providers {#providers}
+
+Supported provider protocols are `yandexgpt`, `openai`, `openrouter`, and `anthropic`. To connect a compatible model or gateway, [set a custom API address](#custom-api).
 
 #|
 |:{header-rows="1"}
