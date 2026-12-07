@@ -2,27 +2,41 @@ name: Release
 
 on:
   workflow_dispatch:
+  pull_request_target:
+    types: [closed]
+    branches: [master]
+
+concurrency:
+  group: ${{ (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true) && 'docs-production-release' || github.run_id }}
+  queue: max
+
+env:
+  RELEASE_REVISION: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
-    permissions: write-all
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: ${{ env.RELEASE_REVISION }}
       - name: Build
         uses: diplodoc-platform/docs-build-action@v3
         env:
           VCS_TOKEN: ${{ secrets.YC_UI_BOT_GITHUB_TOKEN }}
         with:
-          revision: "${{ github.sha }}"
+          revision: "${{ env.RELEASE_REVISION }}"
           use-ya-opensource: true
   upload:
     needs: build
     runs-on: ubuntu-latest
-    permissions: write-all
+    permissions:
+      actions: read
     steps:
       - name: Upload
         uses: diplodoc-platform/docs-upload-action@v1
@@ -37,11 +51,25 @@ jobs:
   release:
     needs: upload
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
+      - name: Check that the merge revision is still current
+        id: check-revision
+        if: github.event_name == 'pull_request_target'
+        shell: bash
+        run: |
+          master_ref=$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/heads/master)
+          master_revision=${master_ref%%$'\t'*}
+          if [[ "$RELEASE_REVISION" == "$master_revision" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping superseded automatic release for $RELEASE_REVISION"
+          fi
       - name: Release
+        if: github.event_name == 'workflow_dispatch' || steps.check-revision.outputs.current == 'true'
         uses: diplodoc-platform/docs-release-action@v2
         with:
-          revision: "${{ github.sha }}"
+          revision: "${{ env.RELEASE_REVISION }}"
           storage-bucket: ${{ vars.DIPLODOC_STORAGE_BUCKET }}
           storage-access-key-id: ${{ secrets.DOCS_AWS_KEY_ID }}
           storage-secret-access-key: ${{ secrets.DOCS_AWS_SECRET_ACCESS_KEY }}
