@@ -13,7 +13,7 @@ tags:
 
 ## Быстрый старт {#quickstart}
 
-1. [Установите CLI](index.md#install). Выполняйте команды из корня проекта, где находится файл `ru/index.md`.
+1. [Установите CLI](index.md#install). Выполняйте команды из корня проекта, где находится каталог `docs/`.
 
 2. Получите API-ключ OpenAI и задайте его в переменной окружения `OPENAI_API_KEY`:
 
@@ -21,18 +21,18 @@ tags:
    export OPENAI_API_KEY="<api-key>"
    ```
 
-3. Переведите файл `ru/index.md` на английский:
+3. Переведите файл `docs/ru/index.md` на английский. В `--files` укажите путь относительно `docs/`:
 
    ```bash
-   {{PROGRAM}} translate -i . -o ../translation-preview --provider openai --source ru --target en \
-     --files ru/index.md --cache-dir ../translation-cache
+   {{PROGRAM}} translate -i ./docs -o ./translated --provider openai --source ru --target en \
+     --files ru/index.md --cache-dir .translate-cache
    ```
 
-   Перевод появится в файле `../translation-preview/en/index.md`. [Проверьте текст, ссылки и разметку](#verify), затем перенесите файл в каталог `en` проекта.
+   Перевод появится в файле `translated/en/index.md`. [Проверьте текст, ссылки и разметку](#verify), затем перенесите файл в `docs/en/index.md`.
 
 Чтобы оценить объём перевода без запросов к API, добавьте `--dry-run`. В этом режиме CLI выводит оценку в строке `PROCESSED` и записывает в выходную директорию исходный текст.
 
-Для перевода всего проекта уберите `--files ru/index.md` и добавьте `--copy-assets`. Чтобы записать [отчёт о прогоне](translate.md#report), добавьте `--report ../translation-report.json`. После вычитки перенесите переводы в проект и [соберите документацию](build.md).
+Для перевода всего проекта уберите `--files ru/index.md` и добавьте `--copy-assets`. Чтобы записать [отчёт о прогоне](translate.md#report), добавьте `--report ./translate-report.json`. После вычитки перенесите переводы в `docs/en/` и [соберите документацию](build.md).
 
 ## Проверить результат {#verify}
 
@@ -294,13 +294,13 @@ translate:
 
 ### Наполнение кэша из готовых переводов {#seed}
 
-Чтобы обновить существующий перевод статьи, наполните кэш до изменения исходника. Например, для пары `ru/index.md` и `en/index.md` выполните из корня проекта:
+Чтобы обновить существующий перевод статьи, наполните кэш до изменения исходника. Например, для пары `docs/ru/index.md` и `docs/en/index.md` выполните из корня проекта:
 
 ```bash
-{{PROGRAM}} translate seed -i . --source ru --target en --cache-dir ../translation-cache
+{{PROGRAM}} translate seed -i ./docs --source ru --target en --cache-dir .translate-cache
 ```
 
-Внесите правки в `ru/index.md` и повторите команду перевода из [быстрого старта](#quickstart) с той же директорией кэша. Сравните результат с `en/index.md`. Сегменты, которые CLI не смог сопоставить с готовым переводом, могут измениться.
+Внесите правки в `docs/ru/index.md` и повторите команду перевода из [быстрого старта](#quickstart) с той же директорией кэша. Сравните `translated/en/index.md` с `docs/en/index.md`. Сегменты, которые CLI не смог сопоставить с готовым переводом, могут измениться.
 
 Переводы должны лежать в том же корне, что и исходники, в директории целевого языка (`ru/page.md` -> `en/page.md`). Для каждого исходного файла его перевод разбивается на сегменты тем же способом, что при переводе, а затем сегменты сопоставляются.
 

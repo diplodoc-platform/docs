@@ -11,7 +11,7 @@ Here, a provider describes an API protocol, not a specific vendor: any compatibl
 
 ## Quick start {#quickstart}
 
-1. [Install the CLI](index.md#install). Run the commands from the project root containing `ru/index.md`.
+1. [Install the CLI](index.md#install). Run the commands from the project root containing `docs/`.
 
 2. Get an OpenAI API key and set the `OPENAI_API_KEY` environment variable:
 
@@ -19,18 +19,18 @@ Here, a provider describes an API protocol, not a specific vendor: any compatibl
    export OPENAI_API_KEY="<api-key>"
    ```
 
-3. Translate `ru/index.md` into English:
+3. Translate `docs/ru/index.md` into English. Set `--files` to the path relative to `docs/`:
 
    ```bash
-   {{PROGRAM}} translate -i . -o ../translation-preview --provider openai --source ru --target en \
-     --files ru/index.md --cache-dir ../translation-cache
+   {{PROGRAM}} translate -i ./docs -o ./translated --provider openai --source ru --target en \
+     --files ru/index.md --cache-dir .translate-cache
    ```
 
-   The translated file appears at `../translation-preview/en/index.md`. [Review the text, links, and markup](#verify), then copy the file to the project’s `en` directory.
+   The translated file appears at `translated/en/index.md`. [Review the text, links, and markup](#verify), then copy the file to `docs/en/index.md`.
 
 To estimate the translation volume without sending API requests, add `--dry-run`. The CLI prints the estimate in the `PROCESSED` line and writes the source text to the output directory.
 
-To translate the entire project, remove `--files ru/index.md` and add `--copy-assets`. To write a [translation report](translate.md#report), add `--report ../translation-report.json`. After reviewing the output, copy the translations to your project and [build the documentation](build.md).
+To translate the entire project, remove `--files ru/index.md` and add `--copy-assets`. To write a [translation report](translate.md#report), add `--report ./translate-report.json`. After reviewing the output, copy the translations to `docs/en/` and [build the documentation](build.md).
 
 ## Review the result {#verify}
 
@@ -292,13 +292,13 @@ The scope is still controlled by `--files`, `--include`, and `--exclude`: disabl
 
 ### Seeding the cache from existing translations {#seed}
 
-To update an existing page translation, seed the cache before editing the source. For example, for `ru/index.md` and `en/index.md`, run the following command from the project root:
+To update an existing page translation, seed the cache before editing the source. For example, for `docs/ru/index.md` and `docs/en/index.md`, run the following command from the project root:
 
 ```bash
-{{PROGRAM}} translate seed -i . --source ru --target en --cache-dir ../translation-cache
+{{PROGRAM}} translate seed -i ./docs --source ru --target en --cache-dir .translate-cache
 ```
 
-Edit `ru/index.md` and run the [quick start](#quickstart) translation command with the same cache directory. Compare the output with `en/index.md`. Segments that the CLI could not match to an existing translation may change.
+Edit `docs/ru/index.md` and run the [quick start](#quickstart) translation command with the same cache directory. Compare `translated/en/index.md` with `docs/en/index.md`. Segments that the CLI could not match to an existing translation may change.
 
 The translations must live in the same root as the sources, in the target language directory (`ru/page.md` -> `en/page.md`). For each source file, its translation is split into segments the same way as during translation, and the segments are then paired.
 
