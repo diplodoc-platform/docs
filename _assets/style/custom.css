@@ -5,3 +5,31 @@
         'Liberation Mono', 'DejaVu Sans Mono', 'Courier New', 'Courier', monospace;
     --g-text-accent-font-weight: 700;
 }
+
+/* Use the viewer's blue action color for both ends of the sandbox interaction. */
+:is(.yfm-openapi-sandbox-js, .viewer-openapi-trigger, .yfm-sandbox__drawer-footer) .g-button_view_action {
+    --g-color-base-brand: var(--g-color-private-blue-550-solid);
+    --g-color-base-brand-hover: var(--g-color-private-blue-600-solid);
+    --g-color-text-brand-contrast: var(--g-color-text-light-primary);
+}
+
+/* The hosted viewer provides a trigger slot. Static HTML uses its mini-TOC as the anchor. */
+@supports (position-anchor: --api-mini-toc) {
+    @media (min-width: 769px) {
+        .dc-doc-page:has(.openapi button[aria-haspopup="dialog"]):not(:has(.viewer-openapi-trigger)) {
+            & .dc-doc-layout__right:not(.dc-doc-layout__right_hidden-right) .dc-subnavigation__mini-toc:has(nav) {
+                anchor-name: --api-mini-toc;
+                padding-block-start: 52px; /* 36px button and 16px gap */
+            }
+
+            &:has(.dc-doc-layout__right:not(.dc-doc-layout__right_hidden-right) .dc-subnavigation__mini-toc nav)
+                .openapi .yfm-openapi-sandbox-js button[aria-haspopup="dialog"] {
+                position: fixed;
+                position-anchor: --api-mini-toc;
+                inset-block-start: anchor(start);
+                inset-inline-start: anchor(start);
+                z-index: 1;
+            }
+        }
+    }
+}
