@@ -200,6 +200,12 @@ Result:
 
 ![](../_images/openapi-sandbox-tab.png){style="border: solid 1px #cccccc;"}{width=700px}
 
+#### Try the documentation API
+
+Set `sandbox.presentation: drawer` to open the form in a side panel. The default presentation is a tab.
+
+Open [article search](documentation-api/searchDocumentation.md), click **Test API**, set `lang` to `en`, and run the `OpenAPI` query. The response includes the article title and URL. Then open [article reading](documentation-api/readDocumentationSource.md) and run the request with `lang=en` and `path=guides/openapi` to read the first 500 characters of the source. To read the next chunk, set `offset` to the `nextOffset` value from the response.
+
 ## Hiding fields
 
 To hide operation parameters or object fields, add `x-hidden: true` to their description:

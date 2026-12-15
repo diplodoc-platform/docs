@@ -211,6 +211,17 @@ items:
             href: guides/generic.md
           - name: Open API
             href: guides/openapi.md
+            items:
+              - name: API документации Diplodoc
+                include:
+                  path: guides/documentation-api
+                  mode: link
+                  includers:
+                    - name: openapi
+                      input: _examples/documentation-api.yaml
+                      sandbox:
+                        presentation: drawer
+                        host: docs-api/agent
           - name: Unarchive
             href: guides/unarchive.md
           - name: Source Docs
