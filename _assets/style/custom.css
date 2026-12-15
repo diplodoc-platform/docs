@@ -6,13 +6,6 @@
     --g-text-accent-font-weight: 700;
 }
 
-/* Use the viewer's blue action color for both ends of the sandbox interaction. */
-:is(.yfm-openapi-sandbox-js, .viewer-openapi-trigger, .yfm-sandbox__drawer-footer) .g-button_view_action {
-    --g-color-base-brand: var(--g-color-private-blue-550-solid);
-    --g-color-base-brand-hover: var(--g-color-private-blue-600-solid);
-    --g-color-text-brand-contrast: var(--g-color-text-light-primary);
-}
-
 /* The hosted viewer provides a trigger slot. Static HTML uses its mini-TOC as the anchor. */
 @supports (position-anchor: --api-mini-toc) {
     @media (min-width: 769px) {
