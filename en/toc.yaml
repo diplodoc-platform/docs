@@ -210,16 +210,16 @@ items:
           - name: Open API
             href: guides/openapi.md
             items:
-              - name: Sample article catalog
+              - name: Sandbox drawer example
                 include:
-                  path: guides/article-catalog
+                  path: guides/sandbox-drawer
                   mode: link
                   includers:
                     - name: openapi
-                      input: _examples/article-catalog.yaml
+                      input: _examples/sandbox-drawer.yaml
                       sandbox:
                         presentation: drawer
-                        host: _assets/examples/article-catalog
+                        host: https://api.example.invalid
           - name: Unarchive
             href: guides/unarchive.md
           - name: Source Docs

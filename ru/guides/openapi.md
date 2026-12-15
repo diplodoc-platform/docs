@@ -200,11 +200,11 @@ items:
 
 ![](../_images/openapi-sandbox-tab.png){style="border: solid 1px #cccccc;"}{width=700px}
 
-#### Пример песочницы с боковой панелью
+#### Песочница с боковой панелью
 
 Чтобы открывать форму в боковой панели, укажите `sandbox.presentation: drawer`. По умолчанию песочница открывается во вкладке.
 
-В [учебном каталоге](article-catalog/searchDocumentation.md) нажмите **Протестировать API**, укажите тему `openapi` или `markdown` и выполните запрос. Скопируйте `id` статьи из ответа, откройте [чтение статьи](article-catalog/readDocumentationSource.md) и введите этот `id`, чтобы получить её текст. Оба запроса читают готовые JSON-файлы из примера.
+Откройте [пример `GET /example`](sandbox-drawer/getExample.md) и нажмите **Протестировать API**. В панели можно изменить параметр `name` и посмотреть код запроса.
 
 ## Скрытие полей
 
