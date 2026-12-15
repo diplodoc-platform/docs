@@ -204,7 +204,7 @@ Result:
 
 Set `sandbox.presentation: drawer` to open the form in a side panel. The default presentation is a tab.
 
-Open the [sample catalog](article-catalog/searchDocumentation.md), click **Test API**, enter `openapi` or `markdown` as the topic, and run the request. Note the article’s `id` in the response. Open [Read a sample article](article-catalog/readDocumentationSource.md) and enter that `id` to retrieve its text. Both requests read static JSON files shipped with the example.
+Open the [`GET /example` demo](sandbox-drawer/getExample.md) and click **Test API**. In the drawer you can edit the `name` parameter and inspect the request code.
 
 ## Hiding fields
 
