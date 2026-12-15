@@ -212,16 +212,16 @@ items:
           - name: Open API
             href: guides/openapi.md
             items:
-              - name: API документации Diplodoc
+              - name: Учебный каталог статей
                 include:
-                  path: guides/documentation-api
+                  path: guides/article-catalog
                   mode: link
                   includers:
                     - name: openapi
-                      input: _examples/documentation-api.yaml
+                      input: _examples/article-catalog.yaml
                       sandbox:
                         presentation: drawer
-                        host: docs-api/agent
+                        host: _assets/examples/article-catalog
           - name: Unarchive
             href: guides/unarchive.md
           - name: Source Docs

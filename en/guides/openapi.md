@@ -200,11 +200,11 @@ Result:
 
 ![](../_images/openapi-sandbox-tab.png){style="border: solid 1px #cccccc;"}{width=700px}
 
-#### Try the documentation API
+#### Try the sandbox drawer
 
 Set `sandbox.presentation: drawer` to open the form in a side panel. The default presentation is a tab.
 
-Open [article search](documentation-api/searchDocumentation.md), click **Test API**, set `lang` to `en`, and run the `OpenAPI` query. The response includes the article title and URL. Then open [article reading](documentation-api/readDocumentationSource.md) and run the request with `lang=en` and `path=guides/openapi` to read the first 500 characters of the source. To read the next chunk, set `offset` to the `nextOffset` value from the response.
+Open the [sample catalog](article-catalog/searchDocumentation.md), click **Test API**, enter `openapi` or `markdown` as the topic, and run the request. Note the article’s `id` in the response. Open [Read a sample article](article-catalog/readDocumentationSource.md) and enter that `id` to retrieve its text. Both requests read static JSON files shipped with the example.
 
 ## Hiding fields
 
