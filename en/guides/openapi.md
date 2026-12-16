@@ -171,40 +171,46 @@ Parameters:
 
 ### sandbox {#sandbox}
 
-Adds a tab with a form to endpoint pages, through which you can send requests to the API directly from the documentation.
+Add a `sandbox` block to the `openapi` includer in `toc.yaml` to let readers send requests from an operation page. Omit the entire block to show only the operation documentation.
 
-Syntax:
+#### Tab on the operation page
 
 ```yaml
 # doc_root/toc.yaml
 items:
-  - name: Ресурсы API
+  - name: API resources
     include:
       path: ref
       includers:
         - name: openapi
-          input: ru/ref/api.yaml
+          input: en/ref/api.yaml
           sandbox:
-            tabName: Песочница
+            presentation: tab
+            tabName: Try it
             host: 'https://api.example.com/v1'
       mode: link
 ```
-
-Parameters:
-
-- ``tabName` — the name of the tab on the endpoint page.
-
-- ``host` — the address of the server to which the sandbox will send requests.
-
-Result:
 
 ![](../_images/openapi-sandbox-tab.png){style="border: solid 1px #cccccc;"}{width=700px}
 
 #### Try the sandbox drawer
 
-Set `sandbox.presentation: drawer` to open the form in a side panel. The default presentation is a tab.
+To add a **Test API** button to the operation page, replace the `sandbox` block in the example above:
+
+```yaml
+sandbox:
+  presentation: drawer
+  host: 'https://api.example.com/v1'
+```
 
 Open the [`GET /example` demo](sandbox-drawer/getExample.md) and click **Test API**. In the drawer you can edit the `name` parameter and inspect the request code.
+
+#### Sandbox fields
+
+- `presentation` selects where the request form opens. Use `tab` to add a tab to the operation page, or `drawer` to add a **Test API** button that opens a side panel. A `sandbox` block without `presentation` uses `tab`.
+- `tabName` sets the tab label in `tab` mode. It defaults to `Sandbox` and has no effect in `drawer` mode.
+- `host` sets the API base URL. The sandbox appends the operation path to it. For example, with `host: https://api.example.com/v1`, a `GET /items` operation sends a request to `https://api.example.com/v1/items`.
+- `customHost` controls whether readers can edit the base URL in the form. Set it to `true` to show the address field in either interface. It defaults to `false`.
 
 ## Hiding fields
 
