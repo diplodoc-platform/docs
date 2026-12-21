@@ -102,22 +102,22 @@ Build the article's HTML content as part of the layout. By default, it is in a J
 `--theme <color>` | Enable the themer. More details - [here](../../style/theme.md).
 ||
 ||
+`--allow`
+|
+Limits the search for `toc.yaml` and `presets.yaml` to the specified paths. Overrides [`allow`](../../settings.md#allow) in `.yfm`.
+
+```bash
+yfm build -i ./input -o ./output --allow en/
+```
+||
+||
 `--ignore`
 |
-Do not process paths matching the pattern.
-
-Example:
+Excludes the specified paths from the search for `toc.yaml` and `presets.yaml`. Overrides [`ignore`](../../settings.md#ignore) in `.yfm`.
 
 ```bash
-build -i ./input -o ./output --ignore *.bad.md
+yfm build -i ./input -o ./output --allow en/ --ignore en/drafts/
 ```
-
-or
-
-```bash
-build -i ./ -o ./build --ignore ./build
-```
-
 ||
 ||
 `--ignore-stage`

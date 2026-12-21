@@ -36,6 +36,18 @@ docs-viewer:
 #|
 |:{header-rows="1"}
 || Parameter | Description | Type and default value ||
+|| `allow` {#allow} | Limits the search for `toc.yaml` and `presets.yaml` to the specified paths. An empty list leaves the search unrestricted.
+
+Specify paths or glob patterns relative to the project root.
+
+```yaml
+allow:
+  - en/
+```
+
+| `string[]`
+
+`[]` ||
 || `allowCustomResources` {#allow-custom-resources} | Allow loading custom resources into statically generated pages. | `boolean`
 
 `false` ||
@@ -148,6 +160,18 @@ extensions:
 || `feedback` | Settings for [submitting feedback](#feedback) in statically generated documentation. | `object`
 
 Not set ||
+|| `ignore` {#ignore} | Excludes the specified paths from the search for `toc.yaml` and `presets.yaml`. Takes precedence over [`allow`](#allow).
+
+Specify paths or glob patterns relative to the project root.
+
+```yaml
+ignore:
+  - en/drafts/
+```
+
+| `string[]`
+
+`[]` ||
 || `langs` | An array of languages involved in the build. | —
 
 — ||

@@ -102,22 +102,22 @@ yfm -e ./local-extension
 `--theme <color>` | Подключить темизатор. Подробнее - [здесь](../../style/theme.md).
 ||
 ||
+`--allow`
+|
+Ограничивает поиск `toc.yaml` и `presets.yaml` указанными путями. Заменяет [`allow`](../../settings.md#allow) в `.yfm`.
+
+```bash
+yfm build -i ./input -o ./output --allow ru/
+```
+||
+||
 `--ignore`
 |
-Не обрабатывать пути, соответствующие шаблону.
-
-Пример:
+Исключает указанные пути из поиска `toc.yaml` и `presets.yaml`. Заменяет [`ignore`](../../settings.md#ignore) в `.yfm`.
 
 ```bash
-build -i ./input -o ./output --ignore *.bad.md
+yfm build -i ./input -o ./output --allow ru/ --ignore ru/drafts/
 ```
-
-или
-
-```bash
-build -i ./ -o ./build --ignore ./build
-```
-
 ||
 ||
 `--ignore-stage`
