@@ -36,3 +36,44 @@ $\sqrt{3x-1}+(1+x)^2$
 **Результат:**
 
 $\sqrt{3x-1}+(1+x)^2$
+
+### Пример PlantUML {#plantuml}
+
+**Установка и настройка плагина [markdown-it-plantuml](https://www.npmjs.com/package/markdown-it-plantuml)**.
+
+Плагин отрисовывает диаграммы PlantUML из блоков `@startuml` на ваших страницах.
+
+1. Установите пакет с плагином:
+
+   ```bash
+   npm install markdown-it-plantuml
+   ```
+
+2. Добавьте в файл `.yfm` следующую конфигурацию:
+
+   ```yaml
+   extensions:
+   - name: mdit-plugins
+      plugins:
+         - "markdown-it-plantuml"
+   ```
+
+**Использование:**
+
+```markdown
+@startuml
+Alice -> Bob: Authentication Request
+Bob --> Alice: Authentication Response
+Alice -> Bob: Another authentication Request
+Alice <-- Bob: another authentication Response
+@enduml
+```
+
+**Результат:**
+
+@startuml
+Alice -> Bob: Authentication Request
+Bob --> Alice: Authentication Response
+Alice -> Bob: Another authentication Request
+Alice <-- Bob: another authentication Response
+@enduml
