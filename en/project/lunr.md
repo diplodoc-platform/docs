@@ -38,7 +38,7 @@ Toggles the search query range.
 
 ### Filter results by guide {#search-group}
 
-Starting with CLI 5.75.0, readers can narrow local search to one guide in an HTML build. Enable `search.provider: local` in [`.yfm`](../settings.md#search-local), then mark items in [`toc.yaml`](./toc.md#structure).
+Readers can narrow local search to one guide in an HTML build. Enable `search.provider: local` in [`.yfm`](../settings.md#search-local), then mark items in [`toc.yaml`](./toc.md#structure).
 
 ```yaml
 items:
