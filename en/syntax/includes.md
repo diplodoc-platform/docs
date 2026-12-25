@@ -4,6 +4,8 @@ You can move repeated content to a separate file and add it to the desired place
 
 Reuse will help reduce time spent on editing and searching for source text: information is stored in only one place, and changes are automatically applied to all files.
 
+For configuration values, use [`!include` in `.yfm`](../settings.md#yaml-include) or [`!include` in `toc.yaml`](../project/toc-includes.md#yaml-include). To add a whole table of contents, use the [`include` field](../project/toc-includes.md).
+
 ## Reuse procedure {#steps}
 
 1. Create a directory for storing repeated content. For example, `_includes`.

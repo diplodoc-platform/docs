@@ -79,3 +79,23 @@ items:
 ## Inserting arbitrary content {#includers}
 
 Using the `includers` parameter, you can insert [arbitrary content](../guides/includers.md) into the documentation.
+
+## Share a navigation header {#yaml-include}
+
+Use the `include` field above to insert another table of contents. To reuse just a YAML value, use the `!include` tag in `toc.yaml` (CLI 5.73.0 or later). For example, two guides can share the same header.
+
+`guide/toc.yaml`
+
+```yaml
+navigation:
+  header: !include ../shared/header.yaml
+```
+
+`shared/header.yaml`
+
+```yaml
+rightItems:
+  - type: controls
+```
+
+The CLI resolves the path relative to the file containing the tag. In a TOC, the path can go up to the project input directory. In [`.yfm`](../settings.md#yaml-include), the configuration directory is the boundary. The CLI uses the variables of the TOC that includes the fragment. Relative navigation URLs are resolved from the consuming project’s root.
