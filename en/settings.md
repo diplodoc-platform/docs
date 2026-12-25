@@ -33,7 +33,7 @@ docs-viewer:
 
 ## Reuse YAML settings {#yaml-include}
 
-Starting with CLI 5.72.0, you can use the Diplodoc YAML tag `!include` in `.yfm`. At build time, the CLI replaces the tag with the value from the file. A YAML parser without support for this tag cannot perform the substitution. For example, move your [local search settings](project/lunr.md) to a separate file.
+You can use the Diplodoc YAML tag `!include` in `.yfm`. At build time, the CLI replaces the tag with the value from the file. A YAML parser without support for this tag cannot perform the substitution. For example, move your [local search settings](project/lunr.md) to a separate file.
 
 `.yfm`
 

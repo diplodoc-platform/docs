@@ -38,7 +38,7 @@ search:
 
 ### Фильтр по руководству {#search-group}
 
-Начиная с CLI 5.75.0 читатели могут ограничить локальный поиск одним руководством в HTML-сборке. Включите `search.provider: local` в [`.yfm`](../settings.md#search-local) и отметьте нужные пункты в [`toc.yaml`](./toc.md#structure).
+Читатели могут ограничить локальный поиск одним руководством в HTML-сборке. Включите `search.provider: local` в [`.yfm`](../settings.md#search-local) и отметьте нужные пункты в [`toc.yaml`](./toc.md#structure).
 
 ```yaml
 items:

@@ -82,7 +82,7 @@ Using the `includers` parameter, you can insert [arbitrary content](../guides/in
 
 ## Share a navigation header {#yaml-include}
 
-Use the `include` field above to insert another table of contents. To reuse just a YAML value, use the `!include` tag in `toc.yaml` (CLI 5.73.0 or later). For example, two guides can share the same header.
+Use the `include` field above to insert another table of contents. To reuse just a YAML value, use the `!include` tag in `toc.yaml`. For example, two guides can share the same header.
 
 `guide/toc.yaml`
 
