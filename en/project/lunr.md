@@ -22,19 +22,19 @@ search:
 
 Toggles the mode of additional search result ranking.
 
-`confidence: phrased` - default value. Additionally ranks results by the length of the found phrase.
+`confidence: phrased` is the default. Ranking also takes the length of the matching phrase into account.
 
-`confidence: sparsed` - Uses the standard ranking from LunrJS. That is, it simply counts the number of words found in the document, without considering the distance between them.
+`confidence: sparsed` ranks results using the original relevance score from Lunr.js.
 
 #### tolerance
 
 Toggles the search query range.
 
-`tolerance: 0` - Searches for exact word matches.
+`tolerance: 0` searches for exact word matches.
 
-`tolerance: 1` - If there are not enough results with `tolerance=0`, searches for "tails", i.e. `word*`.
+`tolerance: 1` also matches the beginning of a word (`word*`) if there are too few exact matches.
 
-`tolerance: 2` - (default) If there are not enough results with `tolerance=1`, searches for "caps", i.e. `*word*`.
+`tolerance: 2` is the default. If `tolerance: 1` returns too few results, the search matches any part of a word (`*word*`).
 
 ### Filter results by guide {#search-group}
 
@@ -60,6 +60,8 @@ items:
 ```
 
 Search for a word that occurs in both guides. Select **Mail** in the suggestions and open advanced search. The selection carries over to the results page. Choose **Drive** to search only the two file articles. **All** also includes the overview.
+
+When configuring the filter, consider how Diplodoc groups pages and applies the reader’s selection.
 
 - `searchGroup: true` uses the item name, here **Mail**. Set `searchGroup.title` to change the filter label without renaming the TOC item, or if the item has no name.
 - Pages inherit the closest group, including pages in a linked TOC. A nested group takes precedence. If the same page occurs in several groups, the first grouped occurrence wins.
