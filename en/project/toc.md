@@ -41,6 +41,7 @@ Each table of contents item contains the following fields:
 - `name` — the name of a section or group of sections. For a section that links to an article, the field can be omitted, see [name from the article heading](#autoname).
 - `href` — the relative path to the file.
 - `items` — a list of nested items.
+- `searchGroup` — a [local search filter](./lunr.md#search-group) for this item and its descendants. Use `true` for the item name or set `searchGroup.title` for a custom label.
 
 All relative paths are calculated from the _location_ of the `toc.yaml` file in which they are specified.
 

@@ -4,7 +4,7 @@ In a static documentation build based on Diplodoc, you can enable built-in searc
 
 - **Local search (Lunr.js)**  
   Search is performed in the user's browser — the index is loaded together with the documentation. This option does not require an external server, works in offline environments, and is suitable for small/medium-sized projects. Configured via a configuration section with the `local` provider.  
-  For details: [Local search Lunr.js](./lunr.md)
+  Readers can [filter results by guide](./lunr.md#search-group) within one build. See [Lunr.js settings](./lunr.md).
 
 - **Cloud search (Algolia)**
   For large or public documentation, cloud search is available via the [Algolia](https://www.algolia.com/) service. Indexing and search are performed in an external service. It is enabled using the `search` section with the `algolia` provider and the corresponding parameters.

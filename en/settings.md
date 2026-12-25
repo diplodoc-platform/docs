@@ -31,6 +31,29 @@ docs-viewer:
 
 {% endcut %}
 
+## Reuse YAML settings {#yaml-include}
+
+Starting with CLI 5.72.0, you can use the Diplodoc YAML tag `!include` in `.yfm`. At build time, the CLI replaces the tag with the value from the file. A YAML parser without support for this tag cannot perform the substitution. For example, move your [local search settings](project/lunr.md) to a separate file.
+
+`.yfm`
+
+```yaml
+search: !include ./shared/search.yaml
+```
+
+`shared/search.yaml`
+
+```yaml
+provider: local
+tolerance: 2
+```
+
+The fragment supplies the value of `search`, so omit the outer `search` key. A fragment can contain a mapping, a list, a scalar or another `!include`. The expanded project configuration must be a mapping.
+
+Each path is relative to the file containing the tag. All fragments must stay within the directory containing the project configuration. An absolute path, a missing file or a circular reference causes the build to fail.
+
+You can also [reuse YAML fragments in a table of contents](project/toc-includes.md#yaml-include).
+
 ## Root section of .yfm {#root-settings}
 
 #|
@@ -646,6 +669,8 @@ CLI equivalents: `--search-provider external --search-endpoint /api/docs/search 
 See the [HTTP contract](./project/external-search.md) for request and response fields. The build does not create or upload an external index.
 
 ### Parameters for local search (`provider: local`) {#search-local}
+
+To let readers [filter results by guide](./project/lunr.md#search-group), set `searchGroup` on items in `toc.yaml`.
 
 #|
 |:{header-rows="1"}
