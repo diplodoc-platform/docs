@@ -148,3 +148,54 @@ yfm build -i ./doc-folder -o ./output-folder
 Чтобы изменить стандартное имя репозитория `diplodoc-example`, [свяжитесь с нами](https://diplodoc.com/#contact).
 
 {% endnote %}
+
+## Примеры использования {#examples}
+
+Если вы предпочитаете начать с рабочего проекта, а не с пустой папки, воспользуйтесь одним из примеров ниже.
+
+### Минимальный проект
+
+Для самого маленького полного проекта нужны всего три файла:
+
+```text
+my-docs/
+├── .yfm
+└── ru/
+    ├── toc.yaml
+    └── index.md
+```
+
+`.yfm` — конфигурация проекта:
+
+```yaml
+lang: 'ru'
+langs: ['ru']
+```
+
+`ru/toc.yaml` — оглавление:
+
+```yaml
+- title: Главная
+  href: index.md
+```
+
+`ru/index.md` — первая страница:
+
+```markdown
+# Моя документация
+
+Добро пожаловать в мою документацию.
+```
+
+Соберите его командой из раздела «Быстрый старт» выше:
+
+```bash
+npx -y @diplodoc/cli -i ./ -o ./docs-output
+```
+
+### Примеры репозиториев
+
+| Пример | Что показывает |
+| --- | --- |
+| [diplodoc-platform/static-template](https://github.com/diplodoc-platform/static-template) | Готовый стартовый проект с папками `en` и `ru`, конфигурацией `.yfm` (`lang: 'en'`, `langs: ['en', 'ru']`, `allowHTML: true`) и workflow GitHub Actions, который публикует результат на GitHub Pages. Опубликованный сайт: https://diplodoc-platform.github.io/static-template/ |
+| [diplodoc-platform/docs](https://github.com/diplodoc-platform/docs) | Эта документация — реальный двуязычный проект Diplodoc. В его `.yfm` включены два языка (`langs: ['ru', 'en']`), пользовательские стили через `resources` и отдельный `toc.yaml` для каждого языка. |
