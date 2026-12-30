@@ -5,9 +5,14 @@ on:
     branches:
       - master
   workflow_dispatch:
+    inputs:
+      expected_digest:
+        description: Expected SHA-256 digest of the upload key ID
+        type: string
 
 jobs:
   refresh:
+    if: github.ref != 'refs/heads/chore/docs-upload-key-check-20261230'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -18,3 +23,25 @@ jobs:
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer ${{ secrets.CONTEXT7_API_KEY }}" \
             -d '{"libraryName": "/${{ github.repository }}"}'
+
+  compare-upload-key:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/chore/docs-upload-key-check-20261230'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Compare upload key ID
+        shell: bash
+        env:
+          DOCS_AWS_KEY_ID: ${{ secrets.DOCS_AWS_KEY_ID }}
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib
+          import json
+          import os
+
+          with open(os.environ["GITHUB_EVENT_PATH"]) as event_file:
+              expected = json.load(event_file).get("inputs", {}).get("expected_digest", "")
+          key_id = os.environ.get("DOCS_AWS_KEY_ID", "")
+          digest = hashlib.sha256(key_id.encode()).hexdigest()
+          print("MATCH" if key_id and digest == expected else "NO MATCH")
+          PYTHON
