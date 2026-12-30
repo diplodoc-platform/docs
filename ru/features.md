@@ -32,3 +32,4 @@
 Поддержка инструментов визуализации:
 - [Mermaid](custom-plugins/mermaid.md).
 - LaTeX.
+ 
